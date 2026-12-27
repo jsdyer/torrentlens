@@ -10,6 +10,7 @@ let report = null,
 const status = (text, error = false) => {
   $("status").textContent = text;
   $("status").classList.toggle("error", error);
+  if (error) $("status").scrollIntoView({ block: "nearest" });
 };
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -65,6 +66,12 @@ function inspect(payload, transfer = []) {
     report = data.result;
     page = 0;
     render();
+    const heading = $("result-title");
+    const top = heading.getBoundingClientRect().top;
+    if (top < 0 || top + 240 > innerHeight) {
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: "start" });
+    }
     status(
       report.kind === "magnet"
         ? "Magnet decoded locally. No file list was requested."
@@ -246,6 +253,7 @@ $("magnet-form").addEventListener("submit", (e) => {
   e.preventDefault();
   inspect({ kind: "magnet", value: $("magnet").value });
 });
+$("pick-file").addEventListener("click", () => $("file").click());
 $("file").addEventListener("change", () => readFile($("file").files[0]));
 $("demo").addEventListener("click", () => inspect({ kind: "demo" }));
 $("clear").addEventListener("click", reset);

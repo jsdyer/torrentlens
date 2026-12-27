@@ -1,4 +1,4 @@
-import {totals,chosen,alignment} from './parcel.mjs';
+import {totals,chosen,alignment,bookSizes} from './parcel.mjs?v=books';
 import {books} from './editions.mjs';
 const by=id=>document.getElementById('parcel-'+id);
 const fmt=n=>n.toLocaleString('en-CA');
@@ -14,6 +14,31 @@ let [book,bytes]=chosen(books,location.search);
 const anne=books.find(b=>b.key==='anne');
 const pdf=anne?.rows.find(r=>r[0]===anne.id+'.pdf' && !r[2]);
 const menu=by('books');
+const edition=by('edition');
+for(const b of books)edition.add(new Option(({eatons:'Eaton’s catalogue · 1907',anne:'Anne of Green Gables · 1908',blue:'Society Blue Book · 1910'})[b.key] || b.label,b.key));
+edition.onchange=()=>{
+  book=books[edition.selectedIndex];
+  draw(false);
+  const url=new URL(location.href);
+  url.searchParams.set('parcel',book.key+'.'+(bytes?'bytes':'count'));
+  url.hash='';
+  history.replaceState(null,'',url);
+};
+by('open').onclick=()=>{by('check').open=true;};
+function drawPreview(){
+  edition.value=book.key;
+  const sizes=bookSizes(book);
+  by('preview').hidden=false;
+  by('date').textContent='Checked '+book.checked;
+  by('ratio').textContent=sizes?'Page scans take '+sizes.ratio.toFixed(1)+'× the space of the PDF.':'No matching pair in this edition.';
+  for(const key of ['scan','pdf']){
+    const label=by(key+'-size'),bar=by(key+'-bar');
+    label.parentElement.hidden=bar.parentElement.hidden=!sizes;
+    if(!sizes)continue;
+    label.textContent=(sizes[key]/1e6).toFixed(1)+' MB';
+    bar.style.width=(100*sizes[key]/Math.max(sizes.scan,sizes.pdf))+'%';
+  }
+}
 for(const b of books){
   const button=node('button',b.label);
   button.onclick=()=>{book=b;draw(true);};
@@ -22,6 +47,7 @@ for(const b of books){
 by('count').onclick=()=>{bytes=false;draw(true);};
 by('bytes').onclick=()=>{bytes=true;draw(true);};
 function draw(changed){
+  drawPreview();
   const {pad,content,percent,all}=totals(book.rows,bytes);
   const records=book.rows.length;
   [...menu.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(book===books[i])));
@@ -76,3 +102,7 @@ function draw(changed){
 draw(false);
 document.getElementById('parcel').hidden=false;
 if(location.hash==='#parcel')document.getElementById('parcel').scrollIntoView();
+if(location.hash==='#parcel-check'){
+  by('check').open=true;
+  by('check').scrollIntoView();
+}

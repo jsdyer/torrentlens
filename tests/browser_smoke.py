@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import os
 import shutil
 import tempfile
 import threading
@@ -24,12 +25,17 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None)
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.route("**/assets/tool-metrics.js", lambda route: route.fulfill(status=200, content_type="text/javascript", body=""))
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
+                with page.expect_file_chooser() as chooser:
+                    page.click("#pick-file")
+                assert chooser.value.element.get_attribute("id") == "file"
+                page.click('a[href="#magnet"]')
+                assert page.evaluate("document.activeElement.id") == "magnet"
                 page.locator("#demo").click()
                 page.wait_for_function("document.querySelector('#name').textContent === 'readme.txt'")
                 assert page.locator("#size").inner_text() == "1 KiB"
@@ -66,6 +72,17 @@ def main():
                 for width in (320, 1280):
                     page.set_viewport_size({"width":width,"height":890})
                     page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/?parcel=eatons.count#parcel")
+                    expect(page.locator('#parcel-ratio')).to_contain_text('6.6×')
+                    expect(page.locator('#parcel-scan-size')).to_have_text('990.3 MB')
+                    page.select_option('#parcel-edition','anne')
+                    expect(page.locator('#parcel-ratio')).to_contain_text('10.7×')
+                    page.click('#parcel-open')
+                    expect(page.locator('#parcel-title')).to_have_text('Anne of Green Gables')
+                    assert page.locator('#parcel-check').evaluate('e=>e.open')
+                    page.reload()
+                    expect(page.locator('#parcel-edition')).to_have_value('anne')
+                    page.click('#parcel-check summary')
+                    page.select_option('#parcel-edition','eatons')
                     expect(page.locator('#parcel-number')).to_have_text('50%')
                     page.click('#parcel-bytes')
                     expect(page.locator('#parcel-number')).to_have_text('2%')

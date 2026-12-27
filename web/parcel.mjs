@@ -33,3 +33,11 @@ export function alignment({rows,piece}) {
   }
   return pairs;
 }
+
+// Only compare the two whole-book files in this item's saved list.
+export function bookSizes({id,rows}) {
+  const size=suffix=>rows.find(([name,,pad])=>!pad && name===id+suffix)?.[1];
+  const scan=size('_jp2.zip'),pdf=size('.pdf');
+  if (![scan,pdf].every(n=>Number.isSafeInteger(n) && n>0))return null;
+  return {scan,pdf,ratio:scan/pdf};
+}

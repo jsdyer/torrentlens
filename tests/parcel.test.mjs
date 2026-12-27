@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {totals,chosen,alignment} from '../web/parcel.mjs';
+import {totals,chosen,alignment,bookSizes} from '../web/parcel.mjs';
 import {books} from '../web/editions.mjs';
 
 test('The catalogue has alternating spacers, with an exact boundary at each one',()=>{
@@ -35,4 +35,15 @@ test('Never illustrate alignment when metadata does not support it',()=>{
   assert.deepEqual(chosen(more,'?parcel=test.bytes'),[more.at(-1),true]);
   assert.equal(alignment(more.at(-1))[0].used,2);
   assert.deepEqual(chosen(books,'?parcel=oops.invalid'),[books[0],false]);
+});
+test('Compare only the paired PDF and JP2 ZIP by unrounded file lengths',()=>{
+  const b=books.find(b=>b.key==='eatons');
+  assert.equal(bookSizes(b).ratio,990312233/151075460);
+  assert.equal(bookSizes(books.find(b=>b.key==='blue')).ratio.toFixed(1),'15.8');
+  const rows=[['x.pdf',2,0],['other_jp2.zip',100,0],['x_jp2.zip',19,1]];
+  assert.equal(bookSizes({id:'x',rows}),null);
+  rows.push(['x_jp2.zip',0,0]);
+  assert.equal(bookSizes({id:'x',rows}),null);
+  rows[3][1]=1;
+  assert.equal(bookSizes({id:'x',rows}).ratio,.5);
 });

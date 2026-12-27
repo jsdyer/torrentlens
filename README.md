@@ -5,8 +5,12 @@ A private browser workbench for inspecting `.torrent` metadata and magnet links 
 payload downloads, API credentials or server are required.
 
 <!-- coolcode:guide -->
-Unpack the 1907 Eaton’s catalogue without bringing a file. Half of the listed entries are padding. Choose Weigh bytes, inspect the last piece of each file and compare the padding with a PDF of Anne of Green Gables. Drop a .torrent file to see its declared files, sizes, tracker addresses and exact infohashes. A magnet normally supplies only identifiers and hints; Torrent Lens does not fetch its missing file list. Filename warnings help you review metadata but are not a malware or authenticity verdict.
+Compare two versions of the same book. The 1907 Eaton’s catalogue takes 990.3 MB as zipped scans and 151.1 MB as a PDF. Switch to Anne of Green Gables, then open the file list to check the sizes. In the Eaton’s catalogue, each file has a spacer. Half of the listed entries are padding. Choose Weigh bytes, inspect the last piece of each file and compare the padding with a PDF of Anne of Green Gables. Drop a .torrent file to see its declared files, sizes, tracker addresses and exact infohashes. A magnet normally supplies only identifiers and hints; Torrent Lens does not fetch its missing file list. Filename warnings help you review metadata but are not a malware or authenticity verdict.
 <!-- /coolcode:guide -->
+
+## Reading the book comparison
+
+The first chart uses the saved Internet Archive torrent entries named after the item ID with the suffixes `_jp2.zip` and `.pdf`. It compares their listed lengths before rounding (1 MB = 1,000,000 bytes). Both bars start at zero. Missing or empty files suppress the bars. Switching editions also changes the packing list below. Only this public example selection goes into the link.
 
 ## Use it
 

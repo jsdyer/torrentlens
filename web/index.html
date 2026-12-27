@@ -6,9 +6,9 @@
     <meta name="description" content="{{DESCRIPTION}}" />
     <title>Inspect Torrent Files and Magnet Links · CoolCode</title>
     <link rel="stylesheet" href="./style.css" />
-    <link rel="stylesheet" href="./parcel.css" />
-    <script type="module" src="./app.mjs?v=parcel"></script>
-    <script type="module" src="./shelf.mjs"></script>
+    <link rel="stylesheet" href="./parcel.css?v=books" />
+    <script type="module" src="./app.mjs?v=books"></script>
+    <script type="module" src="./shelf.mjs?v=books"></script>
     {{VISIT_COUNTER}}
   </head>
   <body data-tool-id="{{TOOL_ID}}">
@@ -20,17 +20,27 @@
     </header>
     <main id="main">
       <section class="hero">
-        <p class="eyebrow">Explore a digital packing list</p>
-        <h1>{{TITLE}}</h1>
-        <p class="intro">
-          Look inside a torrent.<br /><span>Without downloading its contents.</span>
-        </p>
-        <p class="description">{{DESCRIPTION}}</p>
-        <p><a class="parcel-tour" href="#parcel">No file? Unpack the 1907 Eaton’s catalogue ↓</a></p>
-        <div class="badges">
-          <span>Local processing</span><span>No tracker connections</span
-          ><span>v1 · v2 · hybrid</span>
+        <div>
+          <h1>{{TITLE}}</h1>
+          <p class="intro">What’s inside a torrent?</p>
+          <p class="description">See file names and sizes before downloading. A magnet shows the details in the link. Both stay in this tab.</p>
+          <div class="actions">
+            <button class="primary" id="pick-file" type="button">Open .torrent</button>
+            <a href="#magnet">Paste magnet</a>
+          </div>
         </div>
+        <section id="parcel-preview" aria-label="Book file sizes" hidden>
+          <label for="parcel-edition">Internet Archive · Try a book</label>
+          <select id="parcel-edition"></select>
+          <div aria-live="polite" aria-atomic="true" id="parcel-chart">
+            <h2 id="parcel-ratio"></h2>
+            <div class="book-size">Page scans (ZIP) <strong id="parcel-scan-size"></strong></div>
+            <div class="book-rail"><i id="parcel-scan-bar"></i></div>
+            <div class="book-size">PDF <strong id="parcel-pdf-size"></strong></div>
+            <div class="book-rail"><i id="parcel-pdf-bar"></i></div>
+          </div>
+          <div class="book-notes"><a href="#parcel-check" id="parcel-open">See the file list ↓</a><small id="parcel-date"></small></div>
+        </section>
       </section>
       <div class="workspace">
         <section class="panel input-panel" aria-labelledby="input-title">
@@ -73,7 +83,7 @@
         </section>
         <section class="panel result-panel" aria-labelledby="result-title">
           <div class="section-top">
-            <h2 id="result-title">Inspection</h2>
+            <h2 id="result-title" tabindex="-1">Inspection</h2>
             <button type="button" id="download" class="quiet" hidden>
               Save JSON report
             </button>
@@ -221,6 +231,7 @@
       </section>
     </main>
     <footer>
+      <span data-coolcode-commitments>No account · No ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></span>
       <span>Built for a closer look.</span
       ><span
         ><a href="https://www.bittorrent.org/beps/bep_0003.html"

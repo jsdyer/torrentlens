@@ -1,4 +1,4 @@
-.parcel-tour {font-weight:700}
+
 #parcel {
   --paper:#fff6dd;--red:#81273a;--green:#145452;
   --stripes:repeating-linear-gradient(118deg,#8a2935 0 6px,#c55749 6px 10px);
@@ -45,4 +45,37 @@
   .parcel-slip {padding:.8rem .35rem}
   #parcel-number {display:block}
   #parcel table {font-size:.76rem}
+}
+
+.hero {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+  gap:clamp(1rem,4vw,4rem);align-items:center;max-width:none;
+}
+.hero h1 {color:var(--accent);font-size:1.15rem}
+.hero .description {max-width:46ch}
+.hero .actions {align-items:center;gap:.75rem 1rem;font-weight:700;font-size:.94rem}
+.hero .primary {width:auto;margin:0;min-height:44px}
+#magnet,#result-title,#parcel-check {scroll-margin-top:6rem}
+#parcel-preview {
+  background:#fff6dd;color:#392823;color-scheme:light;
+  padding:clamp(.9rem,2vw,1.5rem);border:5px double #81273a;border-radius:6px;
+}
+#parcel-preview label {color:#81273a;letter-spacing:.06em;font-size:.78rem;text-transform:uppercase}
+#parcel-edition {color:#302423;background:#fffdf7;border-color:#996661;min-height:44px;padding:.45rem}
+#parcel-preview :focus-visible {outline:3px solid #1d5cbc;outline-offset:2px}
+#parcel-ratio {font:700 clamp(1.34rem,2.3vw,2rem)/1.12 Georgia,serif;margin:.7rem 0;color:#81273a}
+.book-size,.book-notes {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.2rem .6rem}
+.book-size {font-size:.94rem;font-variant-numeric:tabular-nums}
+.book-rail {background:#eadfc5;border-radius:.2rem;overflow:hidden;margin:.25rem 0 .5rem}
+.book-rail i {display:block;height:.8rem;background:#145452}
+#parcel-pdf-bar {background:repeating-linear-gradient(118deg,#8a2935 0 6px,#c55749 6px 10px)}
+.book-notes {border-top:1px dashed #9b7362;padding-top:.55rem;margin-top:.85rem;font-size:.9rem}
+.book-notes a {color:#81273a;font-weight:bold}
+@media(max-width:850px) {
+  main {padding:1rem}
+  .hero {grid-template-columns:minmax(0,1fr);margin-bottom:1rem}
+  .hero .intro {font-size:clamp(1.48rem,5.7vw,2rem);margin:.25rem 0}
+  .hero h1 {margin:0;font-size:1rem}
+  .hero .description {font-size:.94rem;line-height:1.4;margin:.4rem 0}
+  .hero .actions {margin-top:.5rem;font-size:.9rem}
 }
