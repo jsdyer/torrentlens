@@ -60,6 +60,34 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                from playwright.sync_api import expect
+                outbound = []
+                page.on("request", lambda r: outbound.append(r.url) if r.url.startswith(("http://", "https://")) and not r.url.startswith("http://127.0.0.1:") else None)
+                for width in (320, 1280):
+                    page.set_viewport_size({"width":width,"height":890})
+                    page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/?parcel=eatons.count#parcel")
+                    expect(page.locator('#parcel-number')).to_have_text('50%')
+                    page.click('#parcel-bytes')
+                    expect(page.locator('#parcel-number')).to_have_text('2%')
+                    assert '11,532,609' in page.inner_text('#parcel-compare')
+                    page.goto(page.locator('#parcel-link').evaluate('a=>a.href'))
+                    page.reload()
+                    expect(page.locator('#parcel-bytes')).to_have_attribute('aria-pressed','true')
+                    page.click('#parcel-slots summary')
+                    page.select_option('#parcel-pair','4')
+                    assert '2,016,636' in page.inner_text('#parcel-piece')
+                    page.click('#parcel-check summary')
+                    assert page.locator('#parcel-rows tr').count()==42
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    page.locator('#parcel-books button').nth(1).click()
+                    assert page.locator('#parcel-slots').is_hidden()
+                    assert page.locator('#parcel-rows tr').count()==23
+                    assert '25,904,633' in page.inner_text('#parcel-rows')
+                    assert 'anneofgreengable00mont_11' in page.inner_text('#parcel-proof')
+                    page.locator('#parcel-books button').nth(2).click()
+                    assert page.locator('#parcel-rows tr').count()==22
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                assert not outbound, outbound
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: local worker, exact demo, magnet errors, inert markup, report download and mobile layout")

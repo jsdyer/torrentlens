@@ -6,7 +6,9 @@
     <meta name="description" content="{{DESCRIPTION}}" />
     <title>Inspect Torrent Files and Magnet Links · CoolCode</title>
     <link rel="stylesheet" href="./style.css" />
-    <script type="module" src="./app.mjs"></script>
+    <link rel="stylesheet" href="./parcel.css" />
+    <script type="module" src="./app.mjs?v=parcel"></script>
+    <script type="module" src="./shelf.mjs"></script>
     {{VISIT_COUNTER}}
   </head>
   <body data-tool-id="{{TOOL_ID}}">
@@ -18,12 +20,13 @@
     </header>
     <main id="main">
       <section class="hero">
-        <p class="eyebrow">Know what the metadata says</p>
+        <p class="eyebrow">Explore a digital packing list</p>
         <h1>{{TITLE}}</h1>
         <p class="intro">
-          Look inside a torrent.<br /><span>Without joining the swarm.</span>
+          Look inside a torrent.<br /><span>Without downloading its contents.</span>
         </p>
         <p class="description">{{DESCRIPTION}}</p>
+        <p><a class="parcel-tour" href="#parcel">No file? Unpack the 1907 Eaton’s catalogue ↓</a></p>
         <div class="badges">
           <span>Local processing</span><span>No tracker connections</span
           ><span>v1 · v2 · hybrid</span>
@@ -149,6 +152,44 @@
           </div>
         </section>
       </div>
+      <section id="parcel" aria-labelledby="parcel-title" hidden>
+        <div class="parcel-head">
+          <svg viewBox="0 0 78 76" aria-hidden="true" width="71" height="69">
+            <path fill="#f1c483" d="M6 21 38 5l34 16v36L38 72 6 57Z"/>
+            <g stroke="#631a28" stroke-width="2.3" fill="none" stroke-linejoin="round">
+              <path d="M6 21 38 5l34 16v36L38 72 6 57ZM6 21l32 16 34-16M38 37v35M18 15l34 15v36M60 15 25 30v36"/>
+              <path fill="#faf1d8" d="m44 45 20-9v12l-20 9Z"/>
+              <path d="m47 48 13-6M38 21C29-1 13 16 38 21c20-21 28 0 0 0Z"/>
+            </g>
+          </svg>
+          <div><small>Canadian bookshelf · Internet Archive</small><h2 id="parcel-title"></h2></div>
+        </div>
+        <div class="parcel-menu" id="parcel-books" aria-label="Choose a publication" role="group"></div>
+        <p>A torrent is a packing list for digital files. Some lists include spacers called padding so the next file can start on a fresh piece.</p>
+        <div class="parcel-slip">
+          <div class="parcel-switch"><div aria-live="polite"><strong id="parcel-number"></strong> <b id="parcel-measure"></b></div>
+          <div class="parcel-menu"><button id="parcel-count">Count entries</button><button id="parcel-bytes">Weigh bytes</button></div></div>
+          <div class="parcel-bar" id="parcel-scale" aria-hidden="true"><i id="parcel-ink"></i></div>
+          <div class="parcel-key"><span id="parcel-files"></span><span id="parcel-pad"></span></div>
+          <p id="parcel-read"></p>
+        </div>
+        <p id="parcel-compare"></p>
+        <details id="parcel-slots">
+          <summary>Where does the padding go?</summary>
+          <p>The file takes the green part of its last piece. Padding fills the striped part. Choose a different file to see how much room it leaves.</p>
+          <label>File<select id="parcel-pair"></select></label>
+          <div class="parcel-bar reverse" aria-hidden="true"><i id="parcel-used"></i></div>
+          <p id="parcel-piece"></p>
+        </details>
+        <details id="parcel-check">
+          <summary>See the original entries and check the counts</summary>
+          <p id="parcel-total"></p><p id="parcel-proof"></p>
+          <p>These are declared sizes. A transfer may skip padding. This example reads only the saved list.</p>
+          <table><thead><tr><th>Path inside folder</th><th>Kind</th><th>Bytes</th></tr></thead>
+          <tbody id="parcel-rows"></tbody></table>
+        </details>
+        <div class="parcel-foot"><a href="#input-title">Inspect your own file ↑</a><a id="parcel-link">Link to this view</a></div>
+      </section>
       <section class="explain">
         <article>
           <h2>Metadata, not a safety verdict</h2>

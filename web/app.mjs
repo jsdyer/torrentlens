@@ -1,3 +1,4 @@
+import { totals } from "./parcel.mjs";
 import { formatBytes, reportText } from "./model.mjs";
 import { config } from "./config.mjs";
 const $ = (id) => document.getElementById(id);
@@ -124,6 +125,15 @@ function render() {
     r.kind === "magnet"
       ? "Any name or size in a magnet is an unverified hint."
       : "Sizes describe the metadata, not files downloaded or verified. Padding bytes are excluded from listed payload.";
+  if (r.kind !== "magnet" && r.files.length) {
+    const {pad, all, percent} = totals(r.files.map(f => [f.path, f.size, f.padding]), true);
+    $("scope").textContent = "The file list declares " + pad.count.toLocaleString() + " padding entries out of " +
+      r.files.length.toLocaleString() + (all ? " (" + percent.toLocaleString("en-CA", { maximumFractionDigits: 3 }) + "% of bytes including padding)." : ".") +
+      " The payload size excludes those spacers. These are declared sizes.";
+    const how = element("a", " See how padding works ↓");
+    how.href = "#parcel";
+    $("scope").append(how);
+  }
   $("warnings").hidden = !r.warnings.length;
   $("warning-list").replaceChildren(
     ...r.warnings.slice(0, 200).map((s) => element("li", s)),

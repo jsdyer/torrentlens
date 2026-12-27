@@ -5,7 +5,7 @@ A private browser workbench for inspecting `.torrent` metadata and magnet links 
 payload downloads, API credentials or server are required.
 
 <!-- coolcode:guide -->
-Drop a .torrent file to see its declared files, sizes, tracker addresses and exact infohashes. A magnet normally supplies only identifiers and hints; Torrent Lens does not fetch its missing file list. Filename warnings help you review metadata but are not a malware or authenticity verdict.
+Unpack the 1907 Eaton’s catalogue without bringing a file. Half of the listed entries are padding. Choose Weigh bytes, inspect the last piece of each file and compare the padding with a PDF of Anne of Green Gables. Drop a .torrent file to see its declared files, sizes, tracker addresses and exact infohashes. A magnet normally supplies only identifiers and hints; Torrent Lens does not fetch its missing file list. Filename warnings help you review metadata but are not a malware or authenticity verdict.
 <!-- /coolcode:guide -->
 
 ## Use it
@@ -44,6 +44,20 @@ integers, trailing bytes, truncation and unsupported metadata versions. It bound
 input bytes, recursion, metadata nodes and file counts. File sizes use integer
 arithmetic, including values larger than JavaScript's safe Number range. Displayed
 binary-unit sizes are abbreviated; exact byte counts remain in the JSON report.
+
+## Canadian bookshelf
+
+The three packing lists come from the Internet Archive. The 1907 [Eaton’s catalogue](https://archive.org/details/eatons190700eatouoft) and the 1910 [Society Blue Book](https://archive.org/details/bluebook191000dauuoft) were contributed by Toronto Public Library, Toronto Reference Library. [Anne of Green Gables](https://archive.org/details/anneofgreengable00mont_11), 1908, comes from the Fisher collection at the University of Toronto. The dates on the books differ from the torrent creation and observation dates. Each worked example identifies all three.
+
+In the Eaton’s list the 21 entries with the padding flag account for 37,437,242 of 1,872,756,736 listed bytes. Compare the Anne PDF entry at 25,904,633 bytes. For each spacer, the cumulative end offset divides evenly by 2,097,152 bytes, the declared piece length. The inspector’s normal payload total excludes padding. These comparisons describe metadata. They do not measure actual network traffic. See [BEP 47](https://www.bittorrent.org/beps/bep_0047.html) for the padding flag.
+
+To add another archival example, append a unique key, Internet Archive ID, button label, publication title, collection credit and year to a new row of `scripts/shelf.json`. Save the public items’ `https://archive.org/metadata/ID` and `https://archive.org/download/ID/ID_archive.torrent` into a temporary folder as `ID.json` and `ID.torrent`. Never open them in a peer client. Use the actual UTC check date and Node 24 in the following command.
+
+```sh
+node scripts/pack.mjs /path/to/metadata YYYY-MM-DD > /tmp/shelf.mjs
+```
+
+Review the result before replacing `web/editions.mjs`. The script uses the inspector itself, compares every non-padding length to the item listing and fails on unexpected flags. Anne’s compressed search text carries a reviewed .txt.gz double-extension warning. Only public names, attributes, sizes and provenance are in the extract. Keep older examples intact if an upstream file changes. Test, build and publish as below. The browser uses the included records without contacting the archive. Only following an external source link leaves the tool.
 
 ## Expand or customize
 
