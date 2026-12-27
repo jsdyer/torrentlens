@@ -72,10 +72,19 @@
 .book-notes {border-top:1px dashed #9b7362;padding-top:.55rem;margin-top:.85rem;font-size:.9rem}
 .book-notes a {color:#81273a;font-weight:bold}
 @media(max-width:850px) {
+  cc-finder:not([hidden]) ~ header {display:none}
   main {padding:1rem}
   .hero {grid-template-columns:minmax(0,1fr);margin-bottom:1rem}
   .hero .intro {font-size:clamp(1.48rem,5.7vw,2rem);margin:.25rem 0}
   .hero h1 {margin:0;font-size:1rem}
   .hero .description {font-size:.94rem;line-height:1.4;margin:.4rem 0}
   .hero .actions {margin-top:.5rem;font-size:.9rem}
+}
+
+@media(max-width:360px) {
+  main {padding:.65rem}
+  .hero {gap:.7rem}
+  #parcel-preview {padding:.65rem}
+  #parcel-edition {padding-inline:.25rem}
+  #parcel-ratio {font-size:1.23rem}
 }

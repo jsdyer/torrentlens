@@ -6,7 +6,7 @@
     <meta name="description" content="{{DESCRIPTION}}" />
     <title>Inspect Torrent Files and Magnet Links · CoolCode</title>
     <link rel="stylesheet" href="./style.css" />
-    <link rel="stylesheet" href="./parcel.css?v=books" />
+    <link rel="stylesheet" href="./parcel.css?v=books2" />
     <script type="module" src="./app.mjs?v=books"></script>
     <script type="module" src="./shelf.mjs?v=books"></script>
     {{VISIT_COUNTER}}
@@ -22,8 +22,8 @@
       <section class="hero">
         <div>
           <h1>{{TITLE}}</h1>
-          <p class="intro">What’s inside a torrent?</p>
-          <p class="description">See file names and sizes before downloading. A magnet shows the details in the link. Both stay in this tab.</p>
+          <p class="intro">What’s in a torrent?</p>
+          <p class="description">Preview a file list or decode a magnet link. Your input stays in this tab.</p>
           <div class="actions">
             <button class="primary" id="pick-file" type="button">Open .torrent</button>
             <a href="#magnet">Paste magnet</a>
@@ -232,7 +232,7 @@
     </main>
     <footer>
       <span data-coolcode-commitments>No account · No ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></span>
-      <span>Built for a closer look.</span
+      <span><a href="{{SOURCE_URL}}">Source &amp; guide</a></span
       ><span
         ><a href="https://www.bittorrent.org/beps/bep_0003.html"
           >BitTorrent v1</a
